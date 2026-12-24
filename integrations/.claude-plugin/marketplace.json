@@ -1,0 +1,1 @@
+{"name":"redline-local","owner":{"name":"redline"},"plugins":[{"name":"redline","source":"./plugins/redline","description":"Review and apply the author's local prose edits."}]}

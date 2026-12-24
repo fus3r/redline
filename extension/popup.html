@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>redline</title><link rel="stylesheet" href="popup.css"></head>
+<body><main><p id="site"></p>
+<button id="edit" hidden data-label>Edit this page</button>
+<fieldset id="choice" hidden>
+<legend data-label>Show redline on this site</legend>
+<label><input type="radio" name="policy" value="auto"><span><span data-label>On articles</span><small data-label>Stays away from dashboards, notebooks and apps</small></span></label>
+<label><input type="radio" name="policy" value="on"><span data-label>On every page</span></label>
+<label><input type="radio" name="policy" value="off"><span data-label>Off</span></label></fieldset>
+<label id="key" hidden><input type="checkbox"><span></span></label>
+<p id="note" role="status"></p><footer><button id="review" data-label>Writing desk</button><button id="export" hidden data-label>Export queued edits</button></footer></main>
+<script src="language.js"></script><script src="popup.js"></script></body></html>

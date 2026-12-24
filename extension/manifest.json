@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "redline",
+  "version": "1.2.0",
+  "minimum_chrome_version": "120",
+  "description": "Edit your website's text in the browser. The same words change in your source files.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtxn3Lpmx1+Kr3APdpAOuZKCKK2O18ESNpZd4wF3voGnbhuJJw1rFjAjiyCnIxvRxnlSzm4bY/B2GxhN8Pmjv1rjWzhr9hvSAY2OBCJZ6XYT7ADq6hqLwI0am0GuvREiHszG41C70t+Ix9zU8431iCJJuZpvjAeCH9kpJBkdKga7Wc5aKnAsReKLFr4zHxN5UytjlAchGbkyqReMlK6dApCxM2lbifc0IFCDL+l9BOqBvULGmDYv39kd6P4mthE+6D93lTZOj0nlUA+dcEswejxDQ0GAer4h+EJIT2WaRfB2Sii8+eBRLVTY7jyEEQBnrFsmxskWLNC1D+9v0rHK4PQIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "redline"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "http://[::1]/*",
+    "http://*.localhost/*",
+    "https://localhost/*",
+    "https://127.0.0.1/*",
+    "https://[::1]/*",
+    "https://*.localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://[::1]/*",
+        "http://*.localhost/*",
+        "https://localhost/*",
+        "https://127.0.0.1/*",
+        "https://[::1]/*",
+        "https://*.localhost/*"
+      ],
+      "js": [
+        "first.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://[::1]/*",
+        "http://*.localhost/*",
+        "https://localhost/*",
+        "https://127.0.0.1/*",
+        "https://[::1]/*",
+        "https://*.localhost/*"
+      ],
+      "js": [
+        "language.js",
+        "redline.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "alarms"
+  ]
+}

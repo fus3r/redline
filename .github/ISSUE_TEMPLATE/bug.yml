@@ -1,0 +1,17 @@
+name: Something went wrong
+description: An edit that did not apply, landed in the wrong place, or a page redline does not handle
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you changed on the page, what you expected in the file, and what you got.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Site generator and source format
+      placeholder: Astro 7, Markdown
+  - type: textarea
+    attributes:
+      label: Output of `redline doctor`
+      render: text

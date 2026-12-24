@@ -1,0 +1,39 @@
+:root{color-scheme:light dark;--paper:#faf8f3;--ink:#252722;--muted:#595e53;--line:#c9c9bd;--accent:#38593f;--wash:#e9eee4;--cut:#8c403a;--button:#fff;--field:#fffefa;font:16px/1.5 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#1d211e;--ink:#f3f1e7;--muted:#b7bcae;--line:#495147;--accent:#b5d1a9;--wash:#28362c;--cut:#edaaa0;--button:#19251c;--field:#232923}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:52rem;margin:auto;padding:clamp(1rem,5vw,3rem) clamp(1rem,4vw,2.5rem) 4rem}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:1rem}
+.signature{font:italic 600 1.35rem Georgia,serif}.signature::first-letter{color:var(--cut)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(2.6rem,7vw,4.4rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:2.7rem 0 1.55rem}
+h2{font:normal 1.85rem/1.2 Georgia,serif;margin:1.75rem 0 .55rem}h3{font-size:1rem}nav{display:flex;gap:1.35rem;border-bottom:1px solid var(--line);overflow:auto}
+nav button,header button{border:0;background:transparent;color:var(--muted);padding:.6rem 0}nav button{white-space:nowrap;border-bottom:2px solid transparent;border-radius:0}
+nav [aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:650}button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:.32rem;background:var(--field);padding:.42rem .85rem}
+button:hover{color:var(--accent);border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:var(--button);font-weight:600}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#status,.meta,.help{font-size:.875rem;color:var(--muted)}#status:not(:empty){margin:1rem 0}#status[role=alert]{color:var(--cut)}.rule{border-top:1px solid var(--line);margin-top:1rem;padding:1.25rem 0 .5rem}
+.rule label{font-weight:600}textarea{width:100%;margin:.45rem 0;padding:.65rem .8rem;background:var(--field);border:1px solid var(--line);border-radius:.3rem;resize:vertical;min-height:3.5rem}
+.examples{margin:1rem 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;padding:.7rem 0}.pair p{font:1.06rem/1.48 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}.pair small{display:block;color:var(--muted);font:500 .78rem/1.7 system-ui,sans-serif}.pair>div+div{padding-left:1rem;border-left:1px solid var(--line)}.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+details{margin-top:1.3rem}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1.2rem 0}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.6rem .25rem;font-size:.92rem}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td small{display:block;color:var(--muted)}fieldset{border:0;padding:1rem 0;margin:0}label{display:block}input{accent-color:var(--accent)}.tools{margin-top:2rem;border-top:1px solid var(--line)}.help{max-width:64ch}
+@media(max-width:32rem){h1{margin-top:1.7rem}nav{gap:1rem}.pair{grid-template-columns:1fr;gap:.45rem}.pair>div+div{padding:0;border:0}th,td{font-size:.8rem}button{min-height:2.5rem}}
+/* Notes, runs and History. The desk's own palette, type and controls; secondary commands are words. */
+.rule [role=alert]{display:block;color:var(--cut);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+select{font:inherit;color:inherit;max-width:100%;border:1px solid var(--line);border-radius:.32rem;background:var(--field);padding:.42rem .6rem;cursor:pointer}select:hover{border-color:var(--accent)}
+legend{padding:0;font-weight:600}input[type=checkbox]{width:1rem;height:1rem;margin:0}
+.choose{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin-bottom:1.1rem}.choose label{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+label.note{position:relative;padding:.8rem 0 .85rem 1.9rem;border-top:1px solid var(--line);cursor:pointer}.plan label.note{padding-left:0;cursor:auto}label.note>input{position:absolute;left:0;top:1.1rem}
+.note .what{font-weight:600}.note small{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}.note p{margin-top:.2rem}.note p:empty{display:none}
+.note .quote{font:1.02rem/1.5 Georgia,serif;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+fieldset .actions{align-items:center;margin-top:0;padding-top:1.1rem;border-top:1px solid var(--line)}
+.plan>p{margin:.2rem 0;overflow-wrap:anywhere}.plan>p:first-of-type{font-weight:600}.plan .folder,.plan .exact{color:var(--muted)}.plan .folder span{color:var(--ink)}.plan .quota{margin-bottom:1.1rem}.plan .warn,.warn{color:var(--cut);font-weight:600}
+button.link{border:0;background:none;padding:.15rem 0;color:var(--accent);font-weight:600}button.link:hover{text-decoration:underline;text-underline-offset:.2em}
+.rule.run{margin-top:0;padding:1rem 0}.run small{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}.run h3+p{color:var(--muted);font-size:.9rem}.run>.link{margin-top:.35rem}#content>.link{margin-bottom:.4rem}
+.plus,.minus{font-weight:600;font-variant-numeric:tabular-nums}.plus{color:var(--accent)}.minus{color:var(--cut)}
+.run .asked,.run .answer{margin-top:.55rem}.run .answer{font:1.06rem/1.48 Georgia,serif}.log{color:var(--muted);font-size:.875rem}.run .log:not(.log+.log){margin-top:1rem}.run .actions{margin-top:.8rem}
+/* A diff reads as prose: removed words in red, added words in green, the rest of the line quiet. */
+pre.diff{white-space:normal;margin:.65rem 0 0;font:1rem/1.55 Georgia,serif;color:var(--muted)}
+.diff .line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:1.25rem;text-indent:-1.25rem}.diff .mark{display:inline-block;width:1.25rem;text-indent:0;font:600 .9rem system-ui,sans-serif}
+.diff .meta,.conflict .line{padding:0;text-indent:0}.diff .meta{font:.78rem/1.75 system-ui,sans-serif}
+.diff .gone .mark,.diff del,.diff .gone.whole{color:var(--cut)}.diff .new{color:var(--ink)}.diff .new .mark,.diff ins,.diff .new.whole{color:var(--accent)}
+.diff del{text-decoration:line-through 1px}.diff ins{text-decoration:underline 1px;text-underline-offset:.2em}
+.conflict .inside{color:var(--ink)}.conflict .fence{color:var(--cut);font:600 .8rem/1.85 system-ui,sans-serif}
+.place{padding:.6rem 0 .5rem 1rem;border-left:2px solid var(--line);margin-top:.7rem}.place p{overflow-wrap:anywhere;white-space:pre-wrap;color:var(--muted);font-size:.92rem}
+pre.evidence{font-size:.75rem;color:var(--muted);max-height:16rem;overflow:auto}
+@media(max-width:32rem){nav{flex-wrap:wrap;gap:0 1.1rem}.choose{gap:.5rem 1.2rem}label.note{padding-left:1.75rem}}

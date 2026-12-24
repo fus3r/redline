@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "touched_files", "results"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "touched_files": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "revision", "outcome", "message", "file", "revised_passage", "suggestion", "checks"],
+        "properties": {
+          "id": {"type": "integer"},
+          "revision": {"type": "integer"},
+          "outcome": {"type": "string", "enum": ["answered", "skipped"]},
+          "message": {"type": "string"},
+          "file": {"type": ["string", "null"]},
+          "revised_passage": {"type": "null"},
+          "suggestion": {"type": ["string", "null"]},
+          "checks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

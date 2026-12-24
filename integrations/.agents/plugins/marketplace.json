@@ -1,0 +1,1 @@
+{"name":"redline-local","interface":{"displayName":"Redline"},"plugins":[{"name":"redline","source":{"source":"local","path":"./plugins/redline"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"}}]}
