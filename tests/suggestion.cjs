@@ -70,6 +70,7 @@ const check = (ok, words, seen = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} $
     const sent = await until(() => JSON.parse(cli('--json')).changes.find(c => c.before === 'What to do'));
     check(sent?.after === 'What comes next', 'the blue button sends the words the owner typed', `sent “${sent?.after}”`);
 
+    await until(async () => !/Wording to review/.test(await pill(page)));
     cli('done', String(sent.id));
     suggest('Where they hide', 'Where errors hide');
     await until(async () => /Wording to review/.test(await pill(page)));

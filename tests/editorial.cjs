@@ -80,8 +80,9 @@ const {setup,browser,ui,press,pill,retype,until} = require('./browser.cjs');
     await desk.locator('#rule-'+rule).fill('Use a specific verb.');
     await desk.getByRole('button',{name:'Approve rule'}).click();
     assert.ok(await until(()=>JSON.parse(cli('rules')).some(r=>r.wording==='Use a specific verb.')));
+    assert.ok(await until(async()=>/Approved/.test(await desk.locator('#status').textContent())));
     await desk.getByRole('button',{name:'Draft history'}).click();
-    assert.ok(await desk.locator('table tbody tr').count()>0);
+    assert.ok(await until(async()=>await desk.locator('table tbody tr').count()>0));
     console.log('Passed offline reload, replay, agent proposal, keyboard review, evidenced rule approval and draft history.');
   } finally { if(context)await context.close();await new Promise(r=>site.close(r));local.end(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,6 +1,6 @@
 // The popup's option: ⌘A saves and applies while typing, after ⌘S and while Apply shows. Elsewhere, and by default, it selects all.
 // Run with the browser suite (npm run test:browser): its own helper, data and copy of the extension.
-const {setup, browser, ui, press, retype, clickWord} = require('./browser.cjs');
+const {setup, browser, ui, press, retype, clickWord, SLOW} = require('./browser.cjs');
 const http = require('http'), fs = require('fs'), path = require('path');
 const test = setup(), root = path.join(test.dir, 'project');
 fs.cpSync(path.join(__dirname, 'site'), root, {recursive: true});
@@ -22,7 +22,7 @@ const within = (el, anc) => { for (let e = el; e; e = e.parent) if (e === anc) r
   const context = await browser({extension: test.extension, width: 1100}), page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   const wait = ms => page.waitForTimeout(ms);
-  const timeToFile = async (ok, limit = 6000) => { const t = Date.now(); while (Date.now() - t < limit) { if (ok(read())) return Date.now() - t; await new Promise(r => setTimeout(r, 5)); } return null; };
+  const timeToFile = async (ok, limit = 10000 * SLOW) => { const t = Date.now(); while (Date.now() - t < limit) { if (ok(read())) return Date.now() - t; await new Promise(r => setTimeout(r, 5)); } return null; };
   const editing = () => page.evaluate(() => !!document.querySelector('[data-redline-active]'));
   const offerShown = async () => {
     const now = await ui(page), tb = now.all.find(e => e.attrs.role === 'toolbar');

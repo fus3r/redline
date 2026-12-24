@@ -49,7 +49,7 @@ const pages = {
     const article = path.join(root, 'article.html'), first = fs.readFileSync(article, 'utf8');
     const p1 = () => page.locator('#p1').textContent(), has = words => until(() => fs.readFileSync(article, 'utf8').includes(words));
     await retype(page, '#p1', 'plain', 'simple'); await page.keyboard.press('ControlOrMeta+Enter');
-    await has('enough simple words'); await page.waitForTimeout(400);
+    check('⌘↩ writes a passage', await has('enough simple words'), await pill(page)); await page.waitForTimeout(400);
     await page.keyboard.press('ControlOrMeta+z');
     check('⌘Z takes the last write back out of the file', await until(() => fs.readFileSync(article, 'utf8') === first));
     check('and the page shows the old words', await until(async () => /enough plain words/.test(await p1())), await p1());

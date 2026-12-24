@@ -138,4 +138,4 @@ async function until(test) {
   }
 }
 
-module.exports = {freePort, until, COMMAND, setup, browser, ui, press, pill, clickWord, retype};
+module.exports = {freePort, until, SLOW, COMMAND, setup, browser, ui, press, pill, clickWord, retype};

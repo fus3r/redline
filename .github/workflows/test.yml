@@ -39,6 +39,8 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+        env:
+          SLOW: 2
 
   install:
     strategy:

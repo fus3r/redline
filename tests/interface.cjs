@@ -1510,6 +1510,22 @@ test('⌘Z while Apply is on its way takes the edit back in the file',async t=>{
   assert.deepEqual([heading.textContent,text().split('\n')[0],next.textContent],['Where they hide','## Where they hide','What to do?']);
 });
 
+test('⌘↩ writes the next passage too when the answer to the first Apply comes in between',async t=>{
+  const {home,transport}=queueProject(t), file=path.join(path.dirname(home),'article.md'), text=()=>fs.readFileSync(file,'utf8');
+  fs.writeFileSync(file,'## Where they hide\n\n## What to do\n');
+  let applied, saved, saves=0;
+  const {w,shadow}=await editor(t,{queue:true,transport:m=>{
+    const reply=transport(m);
+    if(m.op==='apply'&&!applied) return new Promise(done=>{ applied=()=>done(reply); });
+    if(m.op==='save'&&++saves===2) return new Promise(done=>{ saved=()=>done(reply); });
+    return saved&&m.op==='poll'&&!m.flush?delay(200).then(()=>reply):reply;
+  }}), [heading,next]=w.document.querySelectorAll('main h2');
+  gesture(w,byText(shadow,'Edit')); typeIn(w,heading,'!'); press(w,'Enter',{metaKey:true}); await until(()=>applied);
+  typeIn(w,next,'?'); press(w,'Enter',{metaKey:true}); await until(()=>saved);
+  applied(); await delay(50); saved();
+  await until(()=>text()==='## Where they hide!\n\n## What to do?\n');
+});
+
 test('typing before Undo answers goes on from the words it puts back',async t=>{
   const {home,transport}=queueProject(t), file=path.join(path.dirname(home),'article.md');
   fs.writeFileSync(file,'## Where they hide\n\nWhat to do\n');

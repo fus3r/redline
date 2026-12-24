@@ -48,8 +48,8 @@ async function call(op, data = {}) {
       : await Promise.race([chrome.runtime.sendMessage(message), new Promise(done => setTimeout(done, patience(op)))])) || {offline:true};
     if (!['local','wording','editing','keep-open'].includes(op)) offline = !!(reply.offline || reply.refused);   // these never leave the device
     if (['save','drop','apply','apply-page','undo-run','redo-run'].includes(op) && !reply.offline && !reply.refused) editRevision++;
-    // A snapshot requested before a device write can arrive after its receipt. The next poll reconciles it.
-    if ((op === 'hello' || op === 'poll') && revision !== editRevision) return {...reply, changes: undefined};
+    // A snapshot requested before a write can arrive after its receipt. The next poll reconciles it: now, when Apply waits for one.
+    if ((op === 'hello' || op === 'poll') && revision !== editRevision) return data.flush ? call(op, data) : {...reply, changes: undefined};
     return reply;
   } catch {
     stale = !proxied && !globalThis.chrome?.runtime?.id;
